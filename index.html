@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Bengaluru Plot Simulator</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-title">
+        <span class="header-badge">ADSA Project</span>
+        <h1>Bengaluru Plot Simulator</h1>
+        <p class="header-sub">Real estate development optimisation using Prim's MST &amp; greedy allocation</p>
+      </div>
+      <div class="header-authors">
+        <div class="author-chip">Aditi Upganlawar <span>J072</span></div>
+        <div class="author-chip">Shuddhi Sharma <span>J057</span></div>
+        <div class="author-chip">Aanya Porwal <span>J045</span></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <section class="controls-section">
+      <div class="section-label">Simulation Parameters</div>
+      <div class="controls-grid">
+        <div class="ctrl-card">
+          <label class="ctrl-label" for="landSlider">Total land area</label>
+          <input type="range" id="landSlider" min="5000" max="25000" step="500" value="10000">
+          <div class="ctrl-display"><span id="landVal">10,000</span> <span class="ctrl-unit">sqft</span></div>
+        </div>
+        <div class="ctrl-card">
+          <label class="ctrl-label" for="openSlider">Open space reserve</label>
+          <input type="range" id="openSlider" min="10" max="50" step="5" value="30">
+          <div class="ctrl-display"><span id="openVal">30</span> <span class="ctrl-unit">%</span></div>
+        </div>
+        <div class="ctrl-card">
+          <label class="ctrl-label" for="roadSlider">Road cost per metre</label>
+          <input type="range" id="roadSlider" min="500" max="5000" step="100" value="2000">
+          <div class="ctrl-display">₹<span id="roadVal">2,000</span> <span class="ctrl-unit">/m</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics-section">
+      <div class="metrics-grid" id="metrics"></div>
+    </section>
+
+    <section class="panels-section">
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Plot layout map</span>
+          <div class="legend">
+            <div class="legend-item"><span class="legend-dot" style="background:#4A90D9"></span>500 sqft</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#2ECC9A"></span>1000 sqft</div>
+            <div class="legend-item"><span class="legend-dot" style="background:#E8714A"></span>1500 sqft</div>
+            <div class="legend-item"><span class="legend-dot" style="background:rgba(230,180,60,0.5);border:1px solid #E6B43C"></span>Road (MST)</div>
+          </div>
+        </div>
+        <canvas id="layoutCanvas"></canvas>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <span class="panel-title">Plot allocation</span>
+        </div>
+        <div id="allocBars" style="margin-bottom: 1.5rem;"></div>
+
+        <div class="panel-title" style="margin-bottom: 1rem;">Financial breakdown (₹ Cr)</div>
+        <div style="position: relative; height: 180px;">
+          <canvas id="barChart" role="img" aria-label="Bar chart comparing revenue, road cost, overhead and net profit in crores"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="algo-section">
+      <div class="section-label">How it works</div>
+      <div class="algo-grid">
+        <div class="algo-card">
+          <div class="algo-num">01</div>
+          <div class="algo-title">Data-driven pricing</div>
+          <div class="algo-desc">Price per sqft benchmarks derived from Bengaluru House Dataset after IQR-based outlier removal.</div>
+        </div>
+        <div class="algo-card">
+          <div class="algo-num">02</div>
+          <div class="algo-title">Greedy allocation</div>
+          <div class="algo-desc">Plots are scored by market value and allocated greedily in descending order to maximise revenue within the buildable area.</div>
+        </div>
+        <div class="algo-card">
+          <div class="algo-num">03</div>
+          <div class="algo-title">Prim's MST</div>
+          <div class="algo-desc">Minimum Spanning Tree on plot centroids computes the cheapest road network to connect all plots using a min-heap priority queue.</div>
+        </div>
+        <div class="algo-card">
+          <div class="algo-num">04</div>
+          <div class="algo-title">ROI projection</div>
+          <div class="algo-desc">Net profit accounts for road construction costs plus 30% overhead (permits, legal, marketing) to give a realistic return estimate.</div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-inner">
+      <span>Bengaluru Real Estate Plot Development Simulator</span>
+      <span>ADSA Project &mdash; 2026</span>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+  <script src="simulator.js"></script>
+</body>
+</html>
